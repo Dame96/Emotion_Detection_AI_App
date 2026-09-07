@@ -1,5 +1,5 @@
-from EmotionDetection.emotion_detection import emotion_detector
-import unittest
+import unittest  
+from EmotionDetection.emotion_detection import emotion_detector  #importing function from package to test
 
 
 class TestEmotionDetection(unittest.TestCase):

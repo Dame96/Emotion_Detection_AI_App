@@ -1,8 +1,10 @@
-import requests
-import json  
+import requests  # for sening HTTP requests 
+import json  # for working with JSON 
 
 
 def emotion_detector(text_to_analyze):
+    """This function accpets a string of text as the parameter,"""
+    """it then sends a post request to the NLP model for processsing and response."""
 
     url = 'https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict'
     header = {"grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"}
@@ -20,7 +22,8 @@ def emotion_detector(text_to_analyze):
             "dominant_emotion": None
         }
 
-    formatted_response = json.loads(response.text)
+    formatted_response = json.loads(response.text)  
+    # converting JSON string into Python dictionary for processing.
 
     anger = formatted_response["emotionPredictions"][0]["emotion"]["anger"]
     disgust = formatted_response["emotionPredictions"][0]["emotion"]["disgust"]
@@ -36,7 +39,8 @@ def emotion_detector(text_to_analyze):
         "sadness": sadness
     }
 
-    dominant = max(scores.items(), key=lambda item: item[1])[0]
+    dominant = max(scores.items(), key=lambda item: item[1])[0] 
+    # finding dominant emotion based on highest value.
 
     return {
         "anger": anger,

@@ -1,2 +1,7 @@
-# Repository for final project
-Project name: Final project
+# Welcome,
+
+
+# Embedded AI NLP processing app.
+
+
+

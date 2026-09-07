@@ -1,20 +1,24 @@
 """Impoting neccessary modules"""
 from flask import Flask, render_template, request
 from EmotionDetection.emotion_detection import emotion_detector
+# importing NLP function from package 
 
 
 app = Flask("Emotion Detector")
+# instanciating and naming flask app.
 
 
 @app.route("/")
 def render_index_page():
     """ This method will return the home page to the user"""
-    return render_template("index.html")
+    return render_template("index.html"), 200 # success status code.
 
 
 @app.route("/emotionDetector")
 def emot_detect():
-    """This method will process text sent in the query params"""
+    """This route will process text sent in the query params."""
+    """Accesses each of the values from the response."""
+
     text_to_analyze = request.args.get("textToAnalyze")
 
     response = emotion_detector(text_to_analyze)
@@ -31,8 +35,9 @@ def emot_detect():
 
     return (f"For the given statement, the system response is 'anger': {anger},"
         f"'disgust': {disgust},'fear': {fear},'joy': {joy}, 'sadness': {sadness}."
-         f"The dominant emotion is {dominant_emotion}")
+         f"The dominant emotion is {dominant_emotion}"), 200   
 
+        # formatted repsonse with successful status code.
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
