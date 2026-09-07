@@ -20,4 +20,9 @@ class TestEmotionDetection(unittest.TestCase):
         result_5 = emotion_detector("I am really afraid this will happen")
         self.assertEqual(result_5["dominant_emotion"], "fear")
 
-unittest.main()
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+# ensures that tests only run when this file is executed directly. 
